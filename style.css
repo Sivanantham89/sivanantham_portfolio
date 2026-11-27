@@ -8,7 +8,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
 }
 
 body {
@@ -590,4 +590,68 @@ footer {
 
 .footer p {
     margin: 5px 0;
+}
+
+
+/* ===== SCROLL EFFECTS ===== */
+
+/* Start hidden, then slide into place */
+.reveal {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+.reveal-up    { transform: translateY(60px); }
+.reveal-left  { transform: translateX(-80px); }
+.reveal-right { transform: translateX(80px); }
+.reveal-zoom  { transform: scale(0.8); }
+
+.reveal.show {
+    opacity: 1;
+    transform: none;
+}
+
+/* Keep the card hover lift working after the reveal */
+.project-card.reveal.show:hover {
+    transform: translateY(-5px);
+}
+
+/* Progress bar at the top of the page */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: #8bc9a5;
+    z-index: 2000;
+    transition: width 0.1s linear;
+}
+
+/* Navbar after you start scrolling */
+header {
+    transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+header.scrolled {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: rgba(32, 32, 32, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Current section in the menu */
+.nav-links a {
+    transition: color 0.3s ease;
+}
+.nav-links a.active {
+    color: #8bc9a5;
+    border-bottom: 2px solid #8bc9a5;
+    padding-bottom: 3px;
+}
+
+/* Turn animations off for people who set "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
 }
